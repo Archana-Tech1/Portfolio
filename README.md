@@ -1,2 +1,15 @@
-# Portfolio
-Personal Portfolio Website Built a responsive portfolio website using HTML and CSS to present projects, technical skills, and learning journey. Emphasized clean design, user-friendly navigation, and effective project showcase.
+# Personal Portfolio
+
+A responsive portfolio website built using HTML and CSS to showcase my projects, technical skills, and learning journey.
+
+## Features
+- Clean and responsive design
+- Project showcase section
+- Skills and contact information
+
+## Tech Stack
+- HTML
+- CSS
+
+## Author
+Archana A
