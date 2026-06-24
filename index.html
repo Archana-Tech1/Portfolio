@@ -2,90 +2,253 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title> Personal Portfolio </title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archana A | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #12121a; --card: #1a1a26;
+    --accent: #7c6ff7; --accent2: #c084fc;
+    --text: #e8e8f0; --muted: #8888aa; --border: #2a2a3a;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; }
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(10,10,15,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(124,111,247,0.15) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; border: 1px solid rgba(124,111,247,0.3); padding: 0.3rem 1rem; border-radius: 999px; display: inline-block; }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem; }
+  .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-bottom: 2.5rem; }
+  .badge { background: var(--card); border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; color: var(--muted); }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn { padding: 0.75rem 1.75rem; border-radius: 8px; font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: 'Inter', sans-serif; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; margin-bottom: 3rem; color: var(--text); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+  .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+  .timeline-item { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; border-left: 3px solid var(--accent); transition: border-color 0.2s; }
+  .timeline-item:hover { border-left-color: var(--accent2); }
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .timeline-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1rem; }
+  .timeline-date { font-size: 0.8rem; color: var(--muted); }
+  .timeline-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .timeline-desc { color: var(--muted); font-size: 0.9rem; }
+  .timeline-desc li { margin-bottom: 0.3rem; margin-left: 1rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: transform 0.2s, border-color 0.2s; }
+  .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .project-title { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+  .project-desc { color: var(--muted); font-size: 0.875rem; margin-bottom: 1rem; }
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .tech-tag { background: rgba(124,111,247,0.1); color: var(--accent); border: 1px solid rgba(124,111,247,0.2); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; }
+  .project-link { color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+  .project-link:hover { text-decoration: underline; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .skill-group { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .skill-group-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-chip { background: var(--surface); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.8rem; color: var(--muted); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .cert-icon { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .cert-issuer { font-size: 0.8rem; color: var(--muted); }
+  .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 3rem; text-align: center; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link { background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 0.9rem; transition: all 0.2s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+  @media (max-width: 600px) { .nav-links { display: none; } section { padding: 3rem 1.25rem; } }
+</style>
 </head>
 <body>
-<header>
-<h1>Archana.A</h1>
-<p>CSE Student | Python & Java Developer | Building Real-World Projects</p>
-</header>
-<section>
-<h2>About Me</h2>
-<p>
-I am a 2nd Year Computer Science Engineering student with a strong interest in software development and problem-solving. 
-I enjoy building real-world projects that help me understand how technology works beyond theory.
-</p>
-<p>
-Currently, I am focusing on improving my skills in Python, Java, and Data Structures & Algorithms while also exploring web development. 
-I like turning ideas into practical applications and continuously learning new concepts step by step.
-</p>
-<p>
-Beyond academics, I enjoy <strong>coding, exploring, communication, and singing</strong>. 
-Coding excites me because it lets me turn ideas into reality.</p>
-<ul>
-<li>Strong communication skills that help me collaborate effectively</li>
-<li>Curiosity to explore new technologies and ideas</li>
-<li>Creativity and confidence developed through singing</li>
-</ul>
+<nav>
+  <div class="nav-logo">Archana A</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-tag">Open to Internships</div>
+  <h1>Hi, I'm <span>Archana A</span></h1>
+  <p class="hero-sub">2nd Year CSE Student · Java & Python Backend Developer · Building real systems, not just code.</p>
+  <div class="hero-badges">
+    <span class="badge">☕ Java</span>
+    <span class="badge">🐍 Python</span>
+    <span class="badge">🗄️ MySQL</span>
+    <span class="badge">⚗️ Flask</span>
+    <span class="badge">🏆 NPTEL 98%</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</div>
+<hr class="divider">
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Building real things, learning every step.</div>
+  <p style="color: var(--muted); max-width: 680px; margin-bottom: 1.5rem;">I'm a 2nd year Computer Science student at Panimalar Engineering College, Chennai, with a strong focus on backend development and data-driven applications. I don't just write code — I build systems that solve real problems.</p>
+  <p style="color: var(--muted); max-width: 680px;">With 3 internships completed before my 3rd year, I've worked across Java backend systems, Python data pipelines, and full-stack web applications. I'm also an active vocalist and find that creativity from music carries into how I approach engineering problems.</p>
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num">3+</div><div class="stat-label">Internships Completed</div></div>
+    <div class="stat-card"><div class="stat-num">98%</div><div class="stat-label">NPTEL Java Elite Score</div></div>
+    <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Projects Built</div></div>
+    <div class="stat-card"><div class="stat-num">8+</div><div class="stat-label">Certifications</div></div>
+  </div>
 </section>
-<section>
-<h2>Skills</h2>
-<ul>
-<li><strong>Languages:</strong> Python, Java, C</li>
-<li><strong>Web:</strong> HTML, CSS</li>
-<li><strong>Concepts:</strong> Data Structures & Algorithms, OOP</li>
-<li><strong>Soft Skills:</strong> Communication, Teamwork, Adaptability</li>
-</ul>
+<hr class="divider">
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title">Where I've worked.</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-header"><div class="timeline-title">Java Programming Intern</div><div class="timeline-date">June 2026 – Present</div></div>
+      <div class="timeline-company">Valutofcodes (AICTE) · Remote</div>
+      <ul class="timeline-desc">
+        <li>Optimized Java backend modules improving query responsiveness and system scalability</li>
+        <li>Applied advanced OOP principles and database management practices to strengthen application architecture</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-header"><div class="timeline-title">Java Development Intern</div><div class="timeline-date">Dec 2025 – Jan 2026</div></div>
+      <div class="timeline-company">Maincrafts Technology · Remote</div>
+      <ul class="timeline-desc">
+        <li>Built a Student Management System using the DAO design pattern to decouple data access logic</li>
+        <li>Developed functional backend CRUD routines, migrating console-based models into high-performance persistence formats</li>
+        <li>Received Letter of Recommendation for problem-solving abilities and corporate readiness</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-header"><div class="timeline-title">Python Development Intern</div><div class="timeline-date">Nov 2025 – Dec 2025</div></div>
+      <div class="timeline-company">Cognifyz Technologies · Remote</div>
+      <ul class="timeline-desc">
+        <li>Built multi-file data pipeline for automated cleanup and parsing using efficient Python scripts</li>
+        <li>Implemented Exception Handling matrices to sustain script stability during large dataset processing</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-header"><div class="timeline-title">Student Partner (Campus Lead)</div><div class="timeline-date">Current</div></div>
+      <div class="timeline-company">Internshala · Chennai</div>
+      <ul class="timeline-desc">
+        <li>Represent corporate training programs across a 3,000+ student campus network</li>
+        <li>Handle public relations and outreach initiatives for Internshala at college level</li>
+      </ul>
+    </div>
+  </div>
 </section>
-<section>
-<h2>Projects</h2>
-<ul>
-
-<li>
-<strong>CampusFix (Ongoing)</strong><br>
-Developing a system for students to report and track campus issues with database integration.<br>
-<a href="#">GitHub Link (add later)</a>
-</li>
-
-<li>
-<strong>CSV Data Analyzer</strong><br>
-Built a web app to analyze CSV files and display numeric & categorical insights in an interactive format.<br>
-<a href="#">GitHub Link</a>
-</li>
-
-<li>
-<strong>Smart Food Ordering System</strong><br>
-Developed a Python-based restaurant ordering system with OTP login, cart, and order management using OOP concepts.<br>
-<a href="#">GitHub Link</a>
-</li>
-
-<li>
-<strong>Personal Portfolio Website</strong><br>
-Designed and developed a responsive portfolio using HTML and CSS to showcase projects and skills.<br>
-<a href="#">GitHub Link</a>
-</li>
-</ul>
+<hr class="divider">
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Things I've built.</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-title">CampusFix — Grievance Resolution Platform</div>
+      <p class="project-desc">Scalable issue-tracking backend with structured relational database schema for campus utility management. Uses JDBC queries for real-time report state monitoring.</p>
+      <div class="tech-stack"><span class="tech-tag">Java</span><span class="tech-tag">JDBC</span><span class="tech-tag">MySQL</span></div>
+      <a href="https://github.com/Archana-Tech1" class="project-link">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Web-Based CSV Data Analyzer</div>
+      <p class="project-desc">Full-stack data analytics web app using Flask to parse, visualize and analyze user-uploaded CSV datasets. Handles multi-dimensional inputs with dynamic summary cards.</p>
+      <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">Pandas</span><span class="tech-tag">HTML/CSS</span></div>
+      <a href="https://lnkd.in/gs7KUfwJ" class="project-link">Live Demo →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Smart Food Ordering System</div>
+      <p class="project-desc">Interactive service terminal applying strict OOP principles to manage complex menu states, cart transformations and user workflows.</p>
+      <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">OOP</span></div>
+      <a href="https://github.com/Archana-Tech1" class="project-link">View on GitHub →</a>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Ambulance Sound Sensor System</div>
+      <p class="project-desc">Technical prototype presented at the 8th International PECTEAM Conference at Panimalar Engineering College. Received Certificate of Appreciation.</p>
+      <div class="tech-stack"><span class="tech-tag">Hardware</span><span class="tech-tag">Prototype</span></div>
+      <span style="color: var(--muted); font-size:0.85rem;">🏆 International Conference Presentation</span>
+    </div>
+    <div class="project-card">
+      <div class="project-title">Personal Portfolio Website</div>
+      <p class="project-desc">Responsive personal portfolio built with HTML and CSS to showcase projects, skills and experience with clean frontend design.</p>
+      <div class="tech-stack"><span class="tech-tag">HTML</span><span class="tech-tag">CSS</span></div>
+      <a href="https://github.com/Archana-Tech1" class="project-link">View on GitHub →</a>
+    </div>
+  </div>
 </section>
-<section>
-<h2>Achievements & Certifications</h2>
-<ul>
-<li><strong>Python Development Intern</strong> – Cognifyz Technologies</li>
-<li>Presented project at an <strong>International Conference</strong> (Ambulance Sound Sensor System)</li>
-<li>Certified in <strong>Python for Data Science</strong> – CognitiveClass.ai</li>
-<li>Completed <strong>Java Development Training</strong> – Maincrafts Technologies</li>
-<li>Completed <strong>Employability Skills Program</strong> – Wadhwani Foundation</li>
-<li>Completed <strong>Business Communications</strong> – HP Life</li>
-<li><strong>NPTEL Course (Ongoing)</strong> – Awaiting certification</li>
-</ul>
+<hr class="divider">
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <div class="section-title">My toolkit.</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-list"><span class="skill-chip">Java</span><span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">C</span><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frameworks & Tools</div>
+      <div class="skill-list"><span class="skill-chip">Flask</span><span class="skill-chip">JDBC</span><span class="skill-chip">Pandas</span><span class="skill-chip">NumPy</span><span class="skill-chip">Git</span><span class="skill-chip">VS Code</span><span class="skill-chip">MySQL Workbench</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Concepts</div>
+      <div class="skill-list"><span class="skill-chip">OOP</span><span class="skill-chip">CRUD</span><span class="skill-chip">REST APIs</span><span class="skill-chip">DAO Pattern</span><span class="skill-chip">DSA</span><span class="skill-chip">DBMS</span></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-list"><span class="skill-chip">Communication</span><span class="skill-chip">Teamwork</span><span class="skill-chip">Presentation</span><span class="skill-chip">Problem Solving</span></div>
+    </div>
+  </div>
 </section>
-<section>
-<h2>Contact</h2>
-<p>Email: <a href="mailto:archuanand1@gmail.com">archuanand1@gmail.com</a></p>
-<p>LinkedIn: <a href="https://linkedin.com/in/archana">linkedin.com/in/your-link</a></p>
+<hr class="divider">
+<section id="certifications">
+  <div class="section-label">Certifications</div>
+  <div class="section-title">What I've earned.</div>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">🏆</div><div><div class="cert-name">NPTEL Java Elite — 98%</div><div class="cert-issuer">IIT Kharagpur / NPTEL</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🐍</div><div><div class="cert-name">Python 101 for Data Science</div><div class="cert-issuer">IBM / Cognitive Class</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🤖</div><div><div class="cert-name">Digital Skills: Artificial Intelligence</div><div class="cert-issuer">Accenture / FutureLearn</div></div></div>
+    <div class="cert-card"><div class="cert-icon">☁️</div><div><div class="cert-name">Describe Cloud Computing</div><div class="cert-issuer">Microsoft Learn</div></div></div>
+    <div class="cert-card"><div class="cert-icon">💼</div><div><div class="cert-name">Business Communications</div><div class="cert-issuer">HP LIFE</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📊</div><div><div class="cert-name">Data Science & Analytics</div><div class="cert-issuer">HP LIFE</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🐍</div><div><div class="cert-name">Python for Beginners</div><div class="cert-issuer">Scaler Topics</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🎯</div><div><div class="cert-name">Employability Skills — JobReady</div><div class="cert-issuer">Wadhwani Foundation / SWAYAM</div></div></div>
+  </div>
+</section>
+<hr class="divider">
+<section id="contact">
+  <div class="contact-card">
+    <div class="section-label" style="margin-bottom:1rem;">Contact</div>
+    <div class="section-title" style="margin-bottom:1rem;">Let's connect.</div>
+    <p style="color: var(--muted); max-width: 480px; margin: 0 auto;">I'm actively looking for internship opportunities. If you think I'd be a good fit, reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:archuanand1@gmail.com" class="contact-link">✉️ archuanand1@gmail.com</a>
+      <a href="https://linkedin.com/in/archana-a-b95022328" class="contact-link" target="_blank">💼 LinkedIn</a>
+      <a href="https://github.com/Archana-Tech1" class="contact-link" target="_blank">🐙 GitHub</a>
+      <a href="tel:+917200678193" class="contact-link">📞 +91 72006 78193</a>
+    </div>
+  </div>
 </section>
 <footer>
-<p>Archana.A | Built with curiosity</p>
+  <p>Built with curiosity · Archana A · 2026</p>
 </footer>
 </body>
 </html>
